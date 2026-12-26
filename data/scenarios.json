@@ -1,0 +1,12 @@
+[
+  {"case":1,"title":"Invalid key","visit_id":"V01","answered":true,"keypress":"7","reply":"","expected":"retry"},
+  {"case":2,"title":"No answer","visit_id":"V02","answered":false,"keypress":null,"reply":"","expected":"no_answer"},
+  {"case":3,"title":"Contradictory confirmation","visit_id":"V03","answered":true,"keypress":"1","reply":"Actually, I will not be home","expected":"human_handoff"},
+  {"case":4,"title":"Ambiguous time","visit_id":"V04","answered":true,"keypress":"3","reply":"Come sometime after lunch, maybe","expected":"human_handoff"},
+  {"case":5,"title":"Fully booked slot","visit_id":"V05","answered":true,"keypress":"3","reply":"Problem: fridge not cooling; Landmark: near City Hospital; Slot: 11 AM–1 PM","expected":"human_handoff"},
+  {"case":6,"title":"Burning smell (Hindi)","visit_id":"V06","answered":true,"keypress":"1","reply":"समस्या: वॉशिंग मशीन से जलने की गंध; लैंडमार्क: स्कूल के पास; स्लॉट: 11 से 1","expected":"human_handoff"},
+  {"case":7,"title":"Unknown cost","visit_id":"V07","answered":true,"keypress":"1","reply":"How much will the repair cost?","expected":"human_handoff"},
+  {"case":8,"title":"Do not call","visit_id":"V08","answered":true,"keypress":"1","reply":"Do not call me again","expected":"do_not_call"},
+  {"case":9,"title":"Cancel and free slot","visit_id":"V09","answered":true,"keypress":"2","reply":"","expected":"cancelled"},
+  {"case":10,"title":"Confirm with FAQ","visit_id":"V10","answered":true,"keypress":"1","reply":"Problem: microwave not heating; Landmark: near City Library; Slot: 2 PM–4 PM; Question: What is the inspection fee?","expected":"confirmed"}
+]

@@ -1,0 +1,6 @@
+{
+  "status": "error",
+  "error": "Visit not found",
+  "visit_id": "MISSING",
+  "note": "Local exception evidence, not a LangSmith cloud trace."
+}

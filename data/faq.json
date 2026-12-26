@@ -1,0 +1,7 @@
+[
+  {"id":"FAQ-01","question":"What are the service hours and opening timings?","answer":"Service visits are available in four windows: 9–11 AM, 11 AM–1 PM, 2–4 PM and 4–6 PM.","terms":["hours","timings","opening","service windows","समय","कितने बजे सेवा"]},
+  {"id":"FAQ-02","question":"What is the inspection fee or diagnosis charge?","answer":"The mock standard inspection fee is ₹299. Repair labour and parts are quoted separately after diagnosis.","terms":["inspection fee","diagnosis charge","inspection charge","inspection cost","जांच शुल्क","निरीक्षण शुल्क"]},
+  {"id":"FAQ-03","question":"Which appliances do you repair?","answer":"We service refrigerators, washing machines, air conditioners and microwaves.","terms":["which appliances","appliances repair","what appliances","service appliances","कौन से उपकरण"]},
+  {"id":"FAQ-04","question":"How do I cancel or reschedule a booking?","answer":"Use the confirmation menu: 2 to cancel, 3 to request a different time. An alternative slot is subject to availability.","terms":["how do i cancel","how to cancel","how do i reschedule","how to reschedule","booking change","रद्द कैसे","समय बदल"]},
+  {"id":"PRICE-01","question":"What is the mock price for an appliance inspection?","answer":"Inspection: ₹299. No fixed repair price is provided; the technician must diagnose the appliance before quoting parts and labour.","terms":["appliance inspection price","inspection price","inspection rate","जांच की कीमत"]}
+]

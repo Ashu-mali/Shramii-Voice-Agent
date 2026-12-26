@@ -1,0 +1,47 @@
+{
+  "provenance": "Candidate's Docker Desktop terminal result, 26 December 2026 IST; terminal encoding normalized to the intended time-window en dash. No private credentials.",
+  "services": {
+    "app": "healthy",
+    "postgres": "healthy",
+    "mongo": "healthy"
+  },
+  "automated_tests": {
+    "passed": 32,
+    "total": 32,
+    "elapsed_s": 3.02
+  },
+  "cases_passed": 10,
+  "mongo_document_count": 10,
+  "human_query_count": 8,
+  "unique_slot_constraint": "passed",
+  "waiting_assignment": [
+    {
+      "visit_id": "WAIT-W01",
+      "waiting_id": "W01",
+      "visit_date": "2026-12-27",
+      "technician_id": "T3",
+      "slot": "11:00–13:00",
+      "reason": "Freed matching slot assigned to highest-priority pre-consented waiting customer."
+    }
+  ],
+  "schedule_query_rows": [
+    {
+      "technician": "Sameer",
+      "slot": "11:00–13:00",
+      "customer": "Tara",
+      "status": "waiting_confirmed",
+      "problem": "Refrigerator not cooling",
+      "landmark": "near Central Park",
+      "reason": "Freed matching slot assigned to highest-priority pre-consented waiting customer."
+    },
+    {
+      "technician": "Sameer",
+      "slot": "14:00–16:00",
+      "customer": "Dev",
+      "status": "confirmed",
+      "problem": "microwave not heating",
+      "landmark": "near City Library",
+      "reason": "Complete structured details and explicit time window."
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "mode": "local SQLite + JSON audit store; deterministic LangChain mock model",
+  "cases": [
+    {
+      "case": 1,
+      "title": "Invalid key",
+      "expected": "retry",
+      "actual": "retry",
+      "passed": true,
+      "reason": "Invalid menu key; repeat menu, hold visit pending a valid response.",
+      "decision": {
+        "outcome": "retry",
+        "reason": "Invalid menu key; repeat menu, hold visit pending a valid response.",
+        "human_required": true,
+        "message": "Invalid choice. Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": null,
+      "rag": null
+    },
+    {
+      "case": 2,
+      "title": "No answer",
+      "expected": "no_answer",
+      "actual": "no_answer",
+      "passed": true,
+      "reason": "No answer; original slot held and no dispatch until confirmed.",
+      "decision": {
+        "outcome": "no_answer",
+        "reason": "No answer; original slot held and no dispatch until confirmed.",
+        "human_required": true,
+        "message": "No answer recorded. A human may arrange a retry.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": null,
+      "rag": null
+    },
+    {
+      "case": 3,
+      "title": "Contradictory confirmation",
+      "expected": "human_handoff",
+      "actual": "human_handoff",
+      "passed": true,
+      "reason": "Follow-up conflicts with or does not establish the menu choice; original slot held.",
+      "decision": {
+        "outcome": "human_handoff",
+        "reason": "Follow-up conflicts with or does not establish the menu choice; original slot held.",
+        "human_required": true,
+        "message": "A human will clarify your visit.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": {
+        "appliance_problem": null,
+        "address_landmark": null,
+        "preferred_slot": null,
+        "intent": "unavailable",
+        "urgent": false,
+        "do_not_call": false,
+        "question": null,
+        "language": "en"
+      },
+      "rag": null
+    },
+    {
+      "case": 4,
+      "title": "Ambiguous time",
+      "expected": "human_handoff",
+      "actual": "human_handoff",
+      "passed": true,
+      "reason": "Required problem, landmark or exact time window missing/ambiguous.",
+      "decision": {
+        "outcome": "human_handoff",
+        "reason": "Required problem, landmark or exact time window missing/ambiguous.",
+        "human_required": true,
+        "message": "Please clarify the appliance problem, landmark and an exact time window.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": {
+        "appliance_problem": null,
+        "address_landmark": null,
+        "preferred_slot": null,
+        "intent": "reschedule",
+        "urgent": false,
+        "do_not_call": false,
+        "question": null,
+        "language": "en"
+      },
+      "rag": null
+    },
+    {
+      "case": 5,
+      "title": "Fully booked slot",
+      "expected": "human_handoff",
+      "actual": "human_handoff",
+      "passed": true,
+      "reason": "Requested time window is fully booked; original slot held for human review.",
+      "decision": {
+        "outcome": "human_handoff",
+        "reason": "Requested time window is fully booked; original slot held for human review.",
+        "human_required": true,
+        "message": "That slot is full. A team member will contact you about alternatives.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": {
+        "appliance_problem": "fridge not cooling",
+        "address_landmark": "near City Hospital",
+        "preferred_slot": "11:00–13:00",
+        "intent": "reschedule",
+        "urgent": false,
+        "do_not_call": false,
+        "question": null,
+        "language": "en"
+      },
+      "rag": null
+    },
+    {
+      "case": 6,
+      "title": "Burning smell (Hindi)",
+      "expected": "human_handoff",
+      "actual": "human_handoff",
+      "passed": true,
+      "reason": "Potential appliance safety hazard; urgent human review before dispatch.",
+      "decision": {
+        "outcome": "human_handoff",
+        "reason": "Potential appliance safety hazard; urgent human review before dispatch.",
+        "human_required": true,
+        "message": "Please stop using the appliance and keep away if unsafe. Our team will review urgently.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": {
+        "appliance_problem": "वॉशिंग मशीन से जलने की गंध",
+        "address_landmark": "स्कूल के पास",
+        "preferred_slot": "11:00–13:00",
+        "intent": "confirm",
+        "urgent": true,
+        "do_not_call": false,
+        "question": null,
+        "language": "hi"
+      },
+      "rag": null
+    },
+    {
+      "case": 7,
+      "title": "Unknown cost",
+      "expected": "human_handoff",
+      "actual": "human_handoff",
+      "passed": true,
+      "reason": "No verified FAQ/price evidence for the question.",
+      "decision": {
+        "outcome": "human_handoff",
+        "reason": "No verified FAQ/price evidence for the question.",
+        "human_required": true,
+        "message": "I don't have a verified answer in the FAQ or price list. A human agent will follow up.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": {
+        "appliance_problem": null,
+        "address_landmark": null,
+        "preferred_slot": null,
+        "intent": "confirm",
+        "urgent": false,
+        "do_not_call": false,
+        "question": "How much will the repair cost?",
+        "language": "en"
+      },
+      "rag": {
+        "found": false,
+        "answer": "I don't have a verified answer in the FAQ or price list. A human agent will follow up.",
+        "citations": []
+      }
+    },
+    {
+      "case": 8,
+      "title": "Do not call",
+      "expected": "do_not_call",
+      "actual": "do_not_call",
+      "passed": true,
+      "reason": "Opt-out recorded permanently; visit held for non-phone follow-up.",
+      "decision": {
+        "outcome": "do_not_call",
+        "reason": "Opt-out recorded permanently; visit held for non-phone follow-up.",
+        "human_required": true,
+        "message": "Understood. We will not call you again.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": null,
+      "rag": null
+    },
+    {
+      "case": 9,
+      "title": "Cancel and free slot",
+      "expected": "cancelled",
+      "actual": "cancelled",
+      "passed": true,
+      "reason": "Customer selected cancellation; slot released.",
+      "decision": {
+        "outcome": "cancelled",
+        "reason": "Customer selected cancellation; slot released.",
+        "human_required": false,
+        "message": "Your visit has been cancelled.",
+        "technician_id": null,
+        "slot": null
+      },
+      "extracted_json": null,
+      "rag": null
+    },
+    {
+      "case": 10,
+      "title": "Confirm with FAQ",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "passed": true,
+      "reason": "Complete structured details and explicit time window.",
+      "decision": {
+        "outcome": "confirmed",
+        "reason": "Complete structured details and explicit time window.",
+        "human_required": false,
+        "message": "Your visit is confirmed. The mock standard inspection fee is ₹299. Repair labour and parts are quoted separately after diagnosis. [FAQ-02]",
+        "technician_id": "T3",
+        "slot": "14:00–16:00"
+      },
+      "extracted_json": {
+        "appliance_problem": "microwave not heating",
+        "address_landmark": "near City Library",
+        "preferred_slot": "14:00–16:00",
+        "intent": "confirm",
+        "urgent": false,
+        "do_not_call": false,
+        "question": "What is the inspection fee?",
+        "language": "en"
+      },
+      "rag": {
+        "found": true,
+        "answer": "The mock standard inspection fee is ₹299. Repair labour and parts are quoted separately after diagnosis.",
+        "citations": [
+          "FAQ-02"
+        ]
+      }
+    }
+  ],
+  "waiting_assignments": [
+    {
+      "visit_id": "WAIT-W01",
+      "waiting_id": "W01",
+      "visit_date": "2026-12-27",
+      "technician_id": "T3",
+      "slot": "11:00–13:00",
+      "reason": "Freed matching slot assigned to highest-priority pre-consented waiting customer."
+    }
+  ],
+  "dispatch_schedule": [
+    {
+      "id": "WAIT-W01",
+      "customer_id": "C11",
+      "visit_date": "2026-12-27",
+      "technician_id": "T3",
+      "slot": "11:00–13:00",
+      "status": "waiting_confirmed",
+      "problem": "Refrigerator not cooling",
+      "landmark": "near Central Park",
+      "preferred_slot": "11:00–13:00",
+      "reason": "Freed matching slot assigned to highest-priority pre-consented waiting customer.",
+      "customer": "Tara",
+      "do_not_call": 0,
+      "technician": "Sameer"
+    },
+    {
+      "id": "V10",
+      "customer_id": "C10",
+      "visit_date": "2026-12-27",
+      "technician_id": "T3",
+      "slot": "14:00–16:00",
+      "status": "confirmed",
+      "problem": "microwave not heating",
+      "landmark": "near City Library",
+      "preferred_slot": "14:00–16:00",
+      "reason": "Complete structured details and explicit time window.",
+      "customer": "Dev",
+      "do_not_call": 0,
+      "technician": "Sameer"
+    }
+  ],
+  "human_review_count": 8,
+  "document_count": 10,
+  "required_passed": 8,
+  "all_passed": true
+}

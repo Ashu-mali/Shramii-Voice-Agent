@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "successful",
+    "run_id": "c4044946-8ef0-4928-9ca4-bd7fc8a5251d",
+    "url": "https://smith.langchain.com/public/f85c83d6-1467-4cf6-bf7f-299720c7210b/r",
+    "status": "successful",
+    "public_share": true
+  },
+  {
+    "kind": "failed",
+    "run_id": "8edc7626-4e8c-4221-b28b-315586e3b257",
+    "url": "https://smith.langchain.com/public/13ca7ba8-4fe5-46c4-8f53-daaffde79b31/r",
+    "status": "failed",
+    "public_share": true
+  }
+]

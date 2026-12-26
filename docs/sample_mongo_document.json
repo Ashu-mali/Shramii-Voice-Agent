@@ -1,0 +1,62 @@
+{
+  "run_id": "20b67ff6-69cd-4c76-aa6f-8a8e531e0769",
+  "visit_id": "V06",
+  "created_at": "2026-12-26T14:48:38.509506+00:00",
+  "fingerprint": "37dec258c08d51c6ca99f7d541daaf8220b20e9e13b436dd177e7084c8ad5d96",
+  "transcript": {
+    "answered": true,
+    "keypress": "1",
+    "customer_reply": "समस्या: वॉशिंग मशीन से जलने की गंध; लैंडमार्क: स्कूल के पास; स्लॉट: 11 से 1",
+    "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+    "follow_up": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour time slot.",
+    "agent_reply": "Please stop using the appliance and keep away if unsafe. Our team will review urgently."
+  },
+  "extracted_json": {
+    "appliance_problem": "वॉशिंग मशीन से जलने की गंध",
+    "address_landmark": "स्कूल के पास",
+    "preferred_slot": "11:00–13:00",
+    "intent": "confirm",
+    "urgent": true,
+    "do_not_call": false,
+    "question": null,
+    "language": "hi"
+  },
+  "rag": null,
+  "decision": {
+    "outcome": "human_handoff",
+    "reason": "Potential appliance safety hazard; urgent human review before dispatch.",
+    "human_required": true,
+    "message": "Please stop using the appliance and keep away if unsafe. Our team will review urgently.",
+    "technician_id": null,
+    "slot": null
+  },
+  "events": [
+    {
+      "node": "calling",
+      "event": "details",
+      "keypress": "1",
+      "answered": true
+    },
+    {
+      "node": "details",
+      "event": "structured_output_validated"
+    },
+    {
+      "node": "decision",
+      "event": "human_handoff",
+      "reason": "Potential appliance safety hazard; urgent human review before dispatch."
+    },
+    {
+      "node": "human_handoff",
+      "event": "queued",
+      "reason": "Potential appliance safety hazard; urgent human review before dispatch."
+    }
+  ],
+  "handoff": {
+    "status": "queued",
+    "priority": "urgent",
+    "reason": "Potential appliance safety hazard; urgent human review before dispatch."
+  },
+  "audit_pending": false,
+  "replayed": false
+}

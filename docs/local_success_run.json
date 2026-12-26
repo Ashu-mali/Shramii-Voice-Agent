@@ -1,0 +1,66 @@
+{
+  "run_id": "80071e34-8703-4562-b428-8f4c4b349c03",
+  "visit_id": "V10",
+  "created_at": "2026-12-26T14:48:38.557883+00:00",
+  "fingerprint": "5a1456708ea3c17cae2a6fe462fc699c62a679b7cdd274f803da3629ca28c738",
+  "transcript": {
+    "answered": true,
+    "keypress": "1",
+    "customer_reply": "Problem: microwave not heating; Landmark: near City Library; Slot: 2 PM–4 PM; Question: What is the inspection fee?",
+    "menu": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+    "follow_up": "Please tell me the appliance problem, a nearby address landmark, and your preferred two-hour time slot.",
+    "agent_reply": "Your visit is confirmed. The mock standard inspection fee is ₹299. Repair labour and parts are quoted separately after diagnosis. [FAQ-02]"
+  },
+  "extracted_json": {
+    "appliance_problem": "microwave not heating",
+    "address_landmark": "near City Library",
+    "preferred_slot": "14:00–16:00",
+    "intent": "confirm",
+    "urgent": false,
+    "do_not_call": false,
+    "question": "What is the inspection fee?",
+    "language": "en"
+  },
+  "rag": {
+    "found": true,
+    "answer": "The mock standard inspection fee is ₹299. Repair labour and parts are quoted separately after diagnosis.",
+    "citations": [
+      "FAQ-02"
+    ]
+  },
+  "decision": {
+    "outcome": "confirmed",
+    "reason": "Complete structured details and explicit time window.",
+    "human_required": false,
+    "message": "Your visit is confirmed. The mock standard inspection fee is ₹299. Repair labour and parts are quoted separately after diagnosis. [FAQ-02]",
+    "technician_id": "T3",
+    "slot": "14:00–16:00"
+  },
+  "events": [
+    {
+      "node": "calling",
+      "event": "details",
+      "keypress": "1",
+      "answered": true
+    },
+    {
+      "node": "details",
+      "event": "structured_output_validated"
+    },
+    {
+      "node": "rag",
+      "event": "grounded",
+      "citations": [
+        "FAQ-02"
+      ]
+    },
+    {
+      "node": "decision",
+      "event": "confirmed",
+      "reason": "Complete structured details and explicit time window."
+    }
+  ],
+  "handoff": null,
+  "audit_pending": false,
+  "replayed": false
+}
